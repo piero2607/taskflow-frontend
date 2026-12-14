@@ -1,0 +1,157 @@
+<main class="login-page">
+  <section class="showcase">
+    <div class="showcase__content">
+      <div class="brand brand--light">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 30 30" fill="none">
+            <path d="M7.5 8.5h9.25a5.75 5.75 0 0 1 0 11.5H13" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            <path d="m9 15 4 5-4 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>TaskFlow</span>
+      </div>
+
+      <div class="showcase__copy">
+        <span class="pill">TU TRABAJO, EN UN SOLO LUGAR</span>
+        <h1>Organiza tus proyectos.<br />Alcanza tus objetivos.</h1>
+        <p>Gestiona tareas, coordina equipos y mantén todos tus proyectos bajo control desde un único lugar.</p>
+      </div>
+
+      <div class="kanban-wrap" aria-hidden="true">
+        <div class="kanban">
+          <div class="kanban__top">
+            <div>
+              <span class="kanban__eyebrow">PROYECTO</span>
+              <strong>Gestión de proyectos TaskFlow</strong>
+            </div>
+            <div class="avatar-group">
+              <span>MP</span><span>PY</span><span>+3</span>
+            </div>
+          </div>
+          <div class="progress-row">
+            <span>Progreso del proyecto</span>
+            <strong>68%</strong>
+            <div class="progress-track"><span></span></div>
+          </div>
+          <div class="kanban__columns">
+            <div class="kanban-column">
+              <div class="kanban-column__heading"><span>Sin iniciar</span><b>2</b></div>
+              <div class="task-card">
+                <span class="tag tag--purple">Proyecto</span>
+                <strong>Crear nuevo proyecto</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--purple"></span><span>Pendiente</span><span class="mini-avatar"></span></div>
+              </div>
+              <div class="task-card">
+                <span class="tag tag--blue">Equipo</span>
+                <strong>Asignar usuarios al proyecto</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--blue"></span><span>Sin asignar</span><span class="mini-avatar"></span></div>
+              </div>
+            </div>
+
+            <div class="kanban-column">
+              <div class="kanban-column__heading"><span>En proceso</span><b>2</b></div>
+              <div class="task-card">
+                <span class="tag tag--orange">Tareas</span>
+                <strong>Crear tareas del proyecto</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--orange"></span><span>En curso</span><span class="mini-avatar"></span></div>
+              </div>
+              <div class="task-card">
+                <span class="tag tag--pink">Seguimiento</span>
+                <strong>Ver proyectos asignados</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--pink"></span><span>Equipo activo</span><span class="mini-avatar"></span></div>
+              </div>
+            </div>
+
+            <div class="kanban-column">
+              <div class="kanban-column__heading"><span>Culminado</span><b>2</b></div>
+              <div class="task-card">
+                <span class="tag tag--green">Estado</span>
+                <strong>Actualizar estado del proyecto</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--green"></span><span>Finalizado</span><span class="mini-avatar"></span></div>
+              </div>
+              <div class="task-card">
+                <span class="tag tag--purple">Proyecto</span>
+                <strong>Marcar proyecto como culminado</strong>
+                <div class="task-card__meta"><span class="status-dot status-dot--purple"></span><span>Cerrado</span><span class="mini-avatar"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="showcase__footer">Planifica mejor. Trabaja en equipo. Avanza más rápido.</p>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-card__heading">
+        <h2>¡Bienvenido de nuevo!</h2>
+        <p>Inicia sesión para continuar con tus proyectos.</p>
+      </div>
+
+      <form (ngSubmit)="hacerLogin()" novalidate>
+        <div class="field" [class.field--error]="errors.email">
+          <label for="email">Correo electrónico</label>
+          <div class="field__control">
+            <input
+              id="email"
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              placeholder="ejemplo@gmail.com"
+              autocomplete="email"
+            />
+          </div>
+          <span class="field__error" *ngIf="errors.email">{{ errors.email }}</span>
+        </div>
+
+        <div class="field" [class.field--error]="errors.password">
+  <label for="password">Contraseña</label>
+  <div class="field__control">
+    <input
+      id="password"
+      [attr.type]="showPassword ? 'text' : 'password'"
+      [(ngModel)]="password"
+      name="password"
+      placeholder="Introduce tu contraseña"
+      autocomplete="current-password"
+    />
+    <button
+      type="button"
+      class="password-toggle"
+      (click)="togglePassword()"
+      [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2.8 12s3.2-5 9.2-5 9.2 5 9.2 5-3.2 5-9.2 5-9.2-5-9.2-5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.7" />
+        <path *ngIf="showPassword" d="m4 4 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+  <span class="field__error" *ngIf="errors.password">{{ errors.password }}</span>
+</div>
+        <div class="form-options">
+          <label class="check-label">
+            <input type="checkbox" [(ngModel)]="remember" name="remember" />
+            Recordarme
+          </label>
+          <a href="#recuperar">¿Has olvidado tu contraseña?</a>
+        </div>
+
+        <button class="submit-button" type="submit" [disabled]="cargando">
+          {{ cargando ? 'Entrando...' : 'Iniciar sesión' }}
+        </button>
+
+        <p class="mensaje" *ngIf="mensaje" [class.exito]="loginExitoso" [class.error]="!loginExitoso">
+          {{ mensaje }}
+        </p>
+      </form>
+
+      <p class="register-copy">¿Todavía no tienes una cuenta? <a href="#registro">Regístrate</a></p>
+      <div class="security-note">Tus datos están protegidos y seguros</div>
+    </div>
+    <p class="legal">© 2026 TaskFlow · Privacidad · Términos</p>
+  </section>
+</main>
